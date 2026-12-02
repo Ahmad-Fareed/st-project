@@ -80,7 +80,7 @@ jobs:
           --alluredir=allure-results/${{ matrix.browser }}
       - name: Upload Allure results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-results-${{ matrix.browser }}
           path: allure-results/${{ matrix.browser }}
@@ -125,7 +125,7 @@ jobs:
       - name: Job summary
         run: python .github/scripts/summary.py allure-report >> "$GITHUB_STEP_SUMMARY"
       - name: Upload report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-report
           path: allure-report
