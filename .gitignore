@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Test output and reports (the example report in docs/report/ IS committed)
+allure-results/
+allure-report/
+test-output/
+*.log
+
+# Excel lock files
+~$*.xlsx
+
+# IDEs / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
