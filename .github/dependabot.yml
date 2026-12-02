@@ -1,3 +1,5 @@
+# Weekly dependency updates. Each ecosystem gets ONE grouped pull request instead of one per
+# package, so the repository is not flooded with PRs. CI tests every Dependabot PR before merge.
 version: 2
 updates:
   - package-ecosystem: pip
@@ -5,8 +7,14 @@ updates:
     schedule:
       interval: weekly
     labels: [dependencies]
+    groups:
+      python-packages:
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
     labels: [dependencies]
+    groups:
+      github-actions:
+        patterns: ["*"]
