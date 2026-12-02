@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Product defects (assertion failed)",
+    "description": "The application did not behave as the scenario expects.",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(expected|Expected|Locator expected|AssertionError).*"
+  },
+  {
+    "name": "Element or page not found (timeouts)",
+    "description": "A locator never appeared: the UI changed or the page was slow.",
+    "matchedStatuses": ["broken", "failed"],
+    "messageRegex": ".*(Timeout|TimeoutError|waiting for).*"
+  },
+  {
+    "name": "Test data problems",
+    "matchedStatuses": ["broken", "failed"],
+    "messageRegex": ".*(No .* record|Sheet .* not found|Excel file not found|Unknown data source).*"
+  },
+  {
+    "name": "Skipped (data source unavailable)",
+    "matchedStatuses": ["skipped"],
+    "messageRegex": ".*not available in this environment.*"
+  },
+  {
+    "name": "Infrastructure problems",
+    "matchedStatuses": ["broken"]
+  }
+]

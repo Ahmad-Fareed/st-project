@@ -1,0 +1,16 @@
+# Browser automation
+playwright==1.65.2
+
+# Test runner + BDD (Gherkin)
+pytest==9.2.0
+pytest-bdd==9.0.1
+pytest-xdist==3.8.0          # parallel execution:  pytest -n 4
+pytest-rerunfailures==16.7   # retry flaky tests:   pytest --reruns 1
+
+# Reporting (Allure listener that understands Gherkin steps)
+allure-pytest-bdd==2.16.2
+
+# Test data sources
+openpyxl==3.1.5              # Excel
+redis==8.2.0                 # Redis
+fakeredis==2.41.0            # in-memory Redis, used only when no Redis server is running

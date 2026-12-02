@@ -1,0 +1,14 @@
+# Local Redis server for the Redis data source (optional: without it the framework
+# uses an in-memory fakeredis).
+#   docker compose up -d redis     start
+#   docker compose down            stop
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: saucedemo-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10

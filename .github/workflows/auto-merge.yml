@@ -1,0 +1,23 @@
+# Automates merging: add the label "automerge" to an approved pull request and GitHub
+# merges it (squash) by itself as soon as every required CI check is green.
+# Needs: Settings -> General -> "Allow auto-merge", and branch protection on main.
+name: Auto-merge
+
+on:
+  pull_request:
+    types: [labeled, opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable-auto-merge:
+    if: contains(github.event.pull_request.labels.*.name, 'automerge')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable auto-merge (squash)
+        run: gh pr merge --auto --squash --delete-branch "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
