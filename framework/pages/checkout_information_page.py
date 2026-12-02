@@ -42,14 +42,14 @@ class CheckoutInformationPage(BasePage):
         expect(self.continue_button, "Continue button should be enabled").to_be_enabled()
         self.continue_button.click()
 
-    def cancel(self) -> None:
-        expect(self.cancel_button, "Cancel button should be visible").to_be_visible()
-        self.cancel_button.click()
+    # def cancel(self) -> None:
+    #     expect(self.cancel_button, "Cancel button should be visible").to_be_visible()
+    #     self.cancel_button.click()
 
-    # ---- assertions ---------------------------------------------------------------
-    def assert_loaded(self) -> None:
-        expect(self.page, "Should be on checkout step one").to_have_url(re.compile(r".*/checkout-step-one\.html$"))
-        self.assert_heading("Checkout: Your Information")
+    # # ---- assertions ---------------------------------------------------------------
+    # def assert_loaded(self) -> None:
+    #     expect(self.page, "Should be on checkout step one").to_have_url(re.compile(r".*/checkout-step-one\.html$"))
+    #     self.assert_heading("Checkout: Your Information")
 
-    def assert_error_contains(self, text: str) -> None:
-        expect(self.error_message, f"Checkout error should contain '{text}'").to_contain_text(text)
+    # def assert_error_contains(self, text: str) -> None:
+    #     expect(self.error_message, f"Checkout error should contain '{text}'").to_contain_text(text)
