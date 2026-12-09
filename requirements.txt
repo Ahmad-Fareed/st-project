@@ -1,5 +1,5 @@
 # Browser automation
-playwright==1.65.2
+playwright==1.65.3
 
 # Test runner + BDD (Gherkin)
 pytest==9.2.0
